@@ -12,7 +12,7 @@ function index(req, res) {
 
 function show(req, res) {
     const id = req.params.id;
-    const sql = "SELECT * FROM movies WHERE id = ?";
+    const sql = "SELECT * FROM movies INNER JOIN reviews ON reviews.movie_id = movies.id WHERE movies.id = ?";
     connection.query(sql, [id], (err, results) => {
         if (err) {
             return res.status(500).send("Error retrieving movie");
@@ -20,7 +20,7 @@ function show(req, res) {
         if (results.length === 0) {
             return res.status(404).send("Movie not found");
         }
-        res.json(results[0]);
+        res.json(results);
     });
 }
 
